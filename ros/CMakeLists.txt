@@ -63,6 +63,17 @@ if("$ENV{ROS_VERSION}" STREQUAL "1")
   target_link_libraries(odometry_node kiss_icp::pipeline ${catkin_LIBRARIES})
   install(TARGETS odometry_node RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
   install(DIRECTORY launch DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+  
+  # MOV-AI metadata and manifest
+  set (PACKAGE_DESTINATION ${CMAKE_INSTALL_PREFIX}/share/${PROJECT_NAME})
+
+  install(DIRECTORY ../metadata
+          DESTINATION ${PACKAGE_DESTINATION}
+          )
+
+  install(FILES ../manifest.txt
+          DESTINATION ${PACKAGE_DESTINATION}
+  )
 elseif("$ENV{ROS_VERSION}" STREQUAL "2")
   message(STATUS "KISS-ICP ROS 2 wrapper will be compiled")
 

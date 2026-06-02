@@ -1,0 +1,157 @@
+{
+    "Node": {
+        "kiss_icp_odometry_node": {
+            "Info": "A LiDAR odometry pipeline that just works. More here: https://github.com/PRBonn/kiss-icp/tree/v0.3.0",
+            "Label": "kiss_icp_odometry_node",
+            "LastUpdate": {
+                "date": "02/06/2026 at 18:16:02",
+                "user": "movai@internal"
+            },
+            "Launch": true,
+            "PackageDepends": "",
+            "Parameter": {
+                "base_frame": {
+                    "Description": "Base frame of the robot",
+                    "Type": "any",
+                    "Value": "base_link"
+                },
+                "deskew": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "False"
+                },
+                "initial_threshold": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "2.0"
+                },
+                "max_points_per_voxel": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "20"
+                },
+                "max_range": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "100"
+                },
+                "min_motion_th": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "0.1"
+                },
+                "min_range": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "5.0"
+                },
+                "odom_frame": {
+                    "Description": "Odometry frame to publish",
+                    "Type": "any",
+                    "Value": "odom"
+                },
+                "publish_odom_tf": {
+                    "Description": "",
+                    "Type": "any",
+                    "Value": "False"
+                }
+            },
+            "Path": "/kiss_icp/odometry_node",
+            "Persistent": false,
+            "PortsInst": {
+                "kiss/frame": {
+                    "Info": "",
+                    "Message": "PointCloud2",
+                    "Out": {
+                        "out": {
+                            "Message": "sensor_msgs/PointCloud2",
+                            "Parameter": {
+                                "latch": false,
+                                "queue_size": 1
+                            }
+                        }
+                    },
+                    "Package": "sensor_msgs",
+                    "Template": "ROS1/Publisher"
+                },
+                "kiss/keypoints": {
+                    "Info": "",
+                    "Message": "PointCloud2",
+                    "Out": {
+                        "out": {
+                            "Message": "sensor_msgs/PointCloud2",
+                            "Parameter": {
+                                "latch": false,
+                                "queue_size": 1
+                            }
+                        }
+                    },
+                    "Package": "sensor_msgs",
+                    "Template": "ROS1/Publisher"
+                },
+                "kiss/local_map": {
+                    "Info": "",
+                    "Message": "PointCloud2",
+                    "Out": {
+                        "out": {
+                            "Message": "sensor_msgs/PointCloud2",
+                            "Parameter": {
+                                "latch": false,
+                                "queue_size": 1
+                            }
+                        }
+                    },
+                    "Package": "sensor_msgs",
+                    "Template": "ROS1/Publisher"
+                },
+                "kiss/odometry": {
+                    "Info": "",
+                    "Message": "Odometry",
+                    "Out": {
+                        "out": {
+                            "Message": "nav_msgs/Odometry",
+                            "Parameter": {
+                                "latch": false,
+                                "queue_size": 1
+                            }
+                        }
+                    },
+                    "Package": "nav_msgs",
+                    "Template": "ROS1/Publisher"
+                },
+                "kiss/trajectory": {
+                    "Info": "",
+                    "Message": "Path",
+                    "Out": {
+                        "out": {
+                            "Message": "nav_msgs/Path",
+                            "Parameter": {
+                                "latch": false,
+                                "queue_size": 1
+                            }
+                        }
+                    },
+                    "Package": "nav_msgs",
+                    "Template": "ROS1/Publisher"
+                },
+                "pointcloud_topic": {
+                    "In": {
+                        "in": {
+                            "Callback": "place_holder",
+                            "Message": "sensor_msgs/PointCloud2"
+                        }
+                    },
+                    "Info": "",
+                    "Message": "PointCloud2",
+                    "Package": "sensor_msgs",
+                    "Template": "ROS1/Subscriber"
+                }
+            },
+            "Remappable": true,
+            "Type": "ROS1/Node",
+            "User": "",
+            "Version": "",
+            "VersionDelta": {}
+        }
+    }
+}
