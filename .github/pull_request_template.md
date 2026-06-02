@@ -1,0 +1,61 @@
+<!-- 
+Please remove the appropriate section.
+For example, if this is a new feature, remove all sections except for the "New feature" section
+
+-->
+
+# 🦟 Bug fix
+
+Fixes #<NUMBER>
+
+## Summary
+<!-- Describe your fix, including an explanation of how to reproduce the bug
+before and after the PR.-->
+
+## Checklist
+- [ ] Added tests 
+- [ ] Updated documentation (as needed)
+
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+
+# 🎉 New feature
+
+Closes #<NUMBER>
+
+## Summary
+<!--Explain changes made, the expected behavior, and provide any other additional
+context (e.g., screenshots, gifs) if appropriate.-->
+
+## Test it
+<!--Explain how reviewers can test this new feature manually.-->
+
+## Checklist
+- [ ] Added tests
+- [ ] Added example and/or tutorial
+- [ ] Updated documentation (as needed)
+
+
+
+🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸🔸
+
+<!-- For maintainers only -->
+
+# 🎈 Release
+
+Preparation for <X.Y.Z> release.
+
+Comparison to <x.y.z>: https://github.com/MOV.AI/<REPO>/compare/<LATEST_TAG_BRANCH>...<RELEASE_BRANCH>
+
+<!-- Add links to PRs that require this release (if needed) -->
+Needed by <PR(s)>
+
+## Checklist
+- [ ] Asked team if this is a good time for a release
+- [ ] There are no changes to be ported from the previous major version
+- [ ] No PRs targeted at this major version are close to getting in
+- [ ] Bumped minor for new features, patch for bug fixes
+- [ ] Updated changelog
+- [ ] Updated migration guide (as needed)
+- [ ] Link to PR updating dependency versions in appropriate repository in TBD (MOVAI RELEASES) (as needed) <LINK>
+
+<!-- Please refer to http://github.com/docs/release.md#triggering-a-release for more information -->
