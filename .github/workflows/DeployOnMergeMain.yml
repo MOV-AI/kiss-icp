@@ -4,6 +4,10 @@ on:
     branches:
       # - main
       - 'releases/**'
+
+env:
+  ROS_VERSION: "1"
+
 concurrency: ${{ github.repository }}
 jobs:
   Deploy:
