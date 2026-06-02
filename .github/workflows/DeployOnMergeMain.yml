@@ -10,13 +10,6 @@ env:
 
 concurrency: ${{ github.repository }}
 jobs:
-  Echo_env:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Echo env variables
-        run: |
-          echo "ROS_VERSION: $ROS_VERSION"
-  
   Deploy:
     uses: MOV-AI/.github/.github/workflows/ros-workflow.yml@v2
     with:
