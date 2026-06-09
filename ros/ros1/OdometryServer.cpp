@@ -75,6 +75,9 @@ OdometryServer::OdometryServer(const ros::NodeHandle &nh, const ros::NodeHandle 
     pointcloud_sub_ = nh_.subscribe<sensor_msgs::PointCloud2>("pointcloud_topic", queue_size_,
                                                               &OdometryServer::RegisterFrame, this);
 
+    set_pose_sub_ = nh_.subscribe<geometry_msgs::PoseWithCovarianceStamped>(
+        "set_pose", queue_size_, &OdometryServer::SetPose, this);
+
     // Initialize publishers
     odom_publisher_ = pnh_.advertise<nav_msgs::Odometry>("/kiss/odometry", queue_size_);
     traj_publisher_ = pnh_.advertise<nav_msgs::Path>("/kiss/trajectory", queue_size_);
@@ -110,6 +113,16 @@ Sophus::SE3d OdometryServer::LookupTransform(const std::string &target_frame,
     return {};
 }
 
+void OdometryServer::SetPose(const geometry_msgs::PoseWithCovarianceStamped::ConstPtr &msg) {
+    // This message is the initial position and orientation of the robot.
+    // We need to add the position and multiply the quaternion to the current pose of KISS-ICP on every frame
+    set_pose_msg_ = tf2::poseToSophus(msg->pose.pose);
+    // Stop the set_pose subscriber
+    set_pose_sub_.shutdown();
+    // Log 
+    ROS_FATAL_STREAM("KISS-ICP pose reset to " << tf2::sophusToString(set_pose_msg_));
+}
+
 void OdometryServer::RegisterFrame(const sensor_msgs::PointCloud2::ConstPtr &msg) {
     const auto cloud_frame_id = msg->header.frame_id;
     const auto points = PointCloud2ToEigen(msg);
@@ -132,8 +145,11 @@ void OdometryServer::RegisterFrame(const sensor_msgs::PointCloud2::ConstPtr &msg
         return cloud2base * kiss_pose * cloud2base.inverse();
     }();
 
+    // Add the pose and multiple the quaternion of the pose with the set_pose message if it exists
+    const auto final_pose = set_pose_msg_ * pose;
+  
     // Spit the current estimated pose to ROS msgs
-    PublishOdometry(pose, msg->header.stamp, cloud_frame_id);
+    PublishOdometry(final_pose, msg->header.stamp, cloud_frame_id);
 
     // Publishing this clouds is a bit costly, so do it only if we are debugging
     if (publish_debug_clouds_) {

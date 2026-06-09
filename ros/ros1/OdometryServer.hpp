@@ -27,6 +27,7 @@
 
 // ROS
 #include <nav_msgs/Path.h>
+#include <geometry_msgs/PoseWithCovarianceStamped.h>
 #include <ros/ros.h>
 #include <sensor_msgs/PointCloud2.h>
 #include <tf2_ros/buffer.h>
@@ -45,6 +46,9 @@ public:
 private:
     /// Register new frame
     void RegisterFrame(const sensor_msgs::PointCloud2::ConstPtr &msg);
+
+    // Subscribe to set_pose topic to reset the pose of KISS-ICP to a desired value at the beginning of the next frame registration
+    void SetPose(const geometry_msgs::PoseWithCovarianceStamped::ConstPtr &msg);
 
     /// Stream the estimated pose to ROS
     void PublishOdometry(const Sophus::SE3d &pose,
@@ -75,6 +79,10 @@ private:
 
     /// Data subscribers.
     ros::Subscriber pointcloud_sub_;
+    ros::Subscriber set_pose_sub_;
+
+    // Data holders
+    Sophus::SE3d set_pose_msg_;
 
     /// Data publishers.
     ros::Publisher odom_publisher_;
